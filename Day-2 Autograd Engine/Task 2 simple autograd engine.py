@@ -1,15 +1,19 @@
 class Value:
-    def __init__(self,data):
-        self.data = data
-    def __add__(self,other):
-        return Value(self.data+other.data)
-    def __sub__(self,other):
-        return Value(self.data-other.data)
-    def __mul__(self,other):
-        return Value(self.data*other.data)
+
+  def __init__(self,data,children=(),_op='',label=''):
+    self.grad = 0
+    self.data = data
+    self._prev = set(children)
+    self._op = _op
+    self.label = label
 
 
-a = Value(1.0)
-b = Value(0.0)
-b = a+a
-print(b.data)
+a = Value(2.0,label='a')
+b = Value(3.0,label='b')
+
+print(a.data)
+print(a.grad)
+#print(b.data)
+print(a._prev)
+print(a._op)
+print(a.label)
