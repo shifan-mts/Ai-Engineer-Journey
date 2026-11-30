@@ -8,14 +8,18 @@ class Value:
     self.label = label
   def __add__(self,other):
     return Value(self.data+other.data
-    ,(self,other),'+',"c"
+    ,(self,other),'+'
+    )
+  def __mul__(self,other):
+    return Value(self.data*other.data
+    ,(self,other),'*'
     )
 
 
 a = Value(2.0,label='a')
 b = Value(3.0,label='b')
 
-c = a+b
+c = a*b
 print(c.data)
 print(c._prev)
 print(c._op)
