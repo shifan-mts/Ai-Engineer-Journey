@@ -6,14 +6,16 @@ class Value:
     self._prev = set(children)
     self._op = _op
     self.label = label
+  def __add__(self,other):
+    return Value(self.data+other.data
+    ,(self,other),'+',"c"
+    )
 
 
 a = Value(2.0,label='a')
 b = Value(3.0,label='b')
 
-print(a.data)
-print(a.grad)
-#print(b.data)
-print(a._prev)
-print(a._op)
-print(a.label)
+c = a+b
+print(c.data)
+print(c._prev)
+print(c._op)
